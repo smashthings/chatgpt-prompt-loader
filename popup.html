@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Loader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <div id="defaultView">
+        <h1>Prompt Loader</h1>
+
+        <label for="promptKey">Prompt key</label>
+        <select id="promptKey">
+          <option value="">Loading…</option>
+        </select>
+
+        <button id="insertBtn" type="button">Insert into ChatGPT</button>
+        <button id="moveToNewChatBtn" type="button">Move to new chat</button>
+
+        <p id="status" role="status"></p>
+
+        <button id="openOptionsBtn" type="button" class="secondary">Open settings</button>
+      </div>
+
+      <div
+        id="handoffLoadingView"
+        class="hidden"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <h1>Prompt Loader</h1>
+
+        <div class="spinner-wrap">
+          <div class="spinner" aria-hidden="true"></div>
+        </div>
+
+        <p class="handoff-heading">Moving this conversation to a new chat</p>
+
+        <p class="handoff-copy">
+          Please sit and wait. Do not click around, refresh the page, or close this popup.
+        </p>
+
+        <div class="handoff-steps">
+          <div id="step1" class="handoff-step">
+            <strong>1.</strong> Ask ChatGPT for a continuation prompt for this chat.
+          </div>
+          <div id="step2" class="handoff-step">
+            <strong>2.</strong> Wait for ChatGPT to fully finish responding.
+          </div>
+          <div id="step3" class="handoff-step">
+            <strong>3.</strong> Copy the generated response from this chat.
+          </div>
+          <div id="step4" class="handoff-step">
+            <strong>4.</strong> Open a new chat in the same tab and send that prompt automatically.
+          </div>
+          <div id="step5" class="handoff-step">
+            <strong>5.</strong> Continue the conversation in the new chat using the transferred context.
+          </div>
+        </div>
+
+        <p id="handoffStatusText" class="handoff-status" role="status">
+          Waiting to start…
+        </p>
+      </div>
+    </main>
+
+    <script src="logger.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

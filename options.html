@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Loader Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Prompt Loader Settings</h1>
+        <p>Paste a JSON object or simple YAML key:value file. Stored in Chrome storage.</p>
+      </header>
+
+  <section>
+    <label for="syncUrl">Sync prompts from URL</label>
+    <div class="sync-row">
+      <input
+        id="syncUrl"
+        type="url"
+        placeholder="https://example.com/prompts.yaml"
+        spellcheck="false"
+      />
+      <button id="syncFromUrlBtn" type="button" class="secondary">Sync from URL</button>
+    </div>
+    <p class="note" style="margin-top: 6px; font-size: 12px; opacity: 0.8;">
+      Note: Some URLs may be blocked due to CORS restrictions. If syncing fails, host your prompts on GitHub and use a raw URL like:
+      <br />
+      <code>https://raw.githubusercontent.com/your-username/your-repo/main/prompts.yaml</code>
+    </p>
+  </section>
+
+      <section>
+        <label for="editor">Prompts file</label>
+        <textarea id="editor" spellcheck="false"></textarea>
+      </section>
+
+      <section class="actions">
+        <button id="saveBtn" type="button">Save</button>
+        <button id="resetBtn" type="button" class="secondary">Reset example</button>
+        <span id="status" role="status"></span>
+      </section>
+
+      <section class="help">
+        <h2>Examples</h2>
+        <p>JSON Format</p>
+        <pre>{
+  "summarize": "Summarize this text in 5 bullet points.",
+  "bug_report": "Turn this into a clear bug report with steps to reproduce."
+}</pre>
+        <p>YAML Format</p>
+        <pre>summarize: "Summarize this text in 5 bullet points."
+bug_report: |
+  Turn this into a clear bug report.
+  Include steps to reproduce and expected behavior.</pre>
+      </section>
+    </main>
+    <script src="logger.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

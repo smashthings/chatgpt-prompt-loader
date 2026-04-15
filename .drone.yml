@@ -1,0 +1,35 @@
+kind: pipeline
+type: docker
+name: master
+
+clone:
+  disable: true
+
+steps:
+- name: clone
+  image: smasherofallthings/debug
+  commands:
+  - GIT_SSL_NO_VERIFY=true git clone -v $DRONE_GIT_HTTP_URL .
+  - GIT_SSL_NO_VERIFY=true git checkout $DRONE_COMMIT
+
+- name: Push repo to public repos
+  image: smasherofallthings/debug
+  commands:
+  - git checkout $DRONE_BRANCH
+  - git remote add github git@github.com:smashthings/chatgpt-prompt-loader.git
+  - git push -u github
+  volumes:
+  - name: ssh-creds
+    path: /root/.ssh/
+
+volumes:
+- name: ssh-creds
+  host:
+    path: /root/.ssh/
+
+trigger:
+  branch:
+    - master
+  event:
+    - push
+
